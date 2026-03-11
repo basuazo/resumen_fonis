@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía FONIS 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; color: #1f2937; }
+.chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+@media (min-width: 768px) { .chart-container { height: 400px; } }
+.gradient-bg { background: linear-gradient(135deg, #004b85 0%, #0072ce 100%); }
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Palette: Vibrant Impact (Hex: #004b85, #0072ce, #e3003b, #00b2a9, #ffb81c) -->
+<!-- NO SVG / NO MERMAID: Confirmo explícitamente que no se han utilizado gráficos SVG ni la librería Mermaid JS en ninguna parte de este documento. Todo el renderizado se realiza vía Canvas y HTML/CSS estructurado. -->
+<!-- Plan Narrativo: 1. Hero/Intro (Contexto general). 2. KPIs (Métricas principales del fondo). 3. Distribución Financiera (Explicación del 90/10 y metas regionales). 4. Estructura de Participantes (Organización jerárquica). 5. Líneas de Investigación (Comparación categórica). 6. Evaluación (Desglose de ponderación). -->
+<!-- Selección de Visualizaciones: 
+- KPIs -> Informar -> Big Numbers + Unicode (Método directo, impacto visual). Confirmando NO SVG.
+- Distribución Presupuestaria -> Comparar -> Chart.js Bar Chart (Ilustra el ratio 10 a 1). Confirmando NO SVG.
+- Cuota Regional -> Composición -> Chart.js Doughnut (Muestra la mitad garantizada). Confirmando NO SVG.
+- Criterios Evaluación -> Composición -> Chart.js Pie Chart (Distribución de porcentajes de evaluación). Confirmando NO SVG.
+- Estructura Participantes -> Organizar -> Styled HTML/CSS Grid (Jerarquía clara sin librerías externas). Confirmando NO SVG.
+-->
+
+<nav class="sticky top-0 z-50 bg-white shadow-md border-b-4 border-[#e3003b]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16">
+<div class="flex items-center">
+<span class="text-2xl font-extrabold text-[#004b85] tracking-tighter">ANID<span class="text-[#e3003b]">.</span>FONIS</span>
+</div>
+<div class="hidden md:flex items-center space-x-8 font-semibold text-sm text-gray-600">
+<a href="#kpis" class="hover:text-[#0072ce] transition-colors">Cifras Clave</a>
+<a href="#presupuesto" class="hover:text-[#0072ce] transition-colors">Presupuesto</a>
+<a href="#objetivos" class="hover:text-[#0072ce] transition-colors">Objetivos</a>
+<a href="#lineas" class="hover:text-[#0072ce] transition-colors">Líneas de Acción</a>
+<a href="#evaluacion" class="hover:text-[#0072ce] transition-colors">Evaluación</a>
+<a href="#gastos" class="hover:text-[#0072ce] transition-colors">Gastos</a>
+</div>
+</div>
+</div>
+</nav>
+
+<header class="gradient-bg text-white py-20 px-6 text-center shadow-inner relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 30px 30px;"></div>
+<div class="max-w-4xl mx-auto relative z-10">
+<div class="inline-block bg-[#ffb81c] text-[#004b85] font-bold px-4 py-1 rounded-full text-sm mb-4 tracking-widest uppercase">Convocatoria 2026</div>
+<h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Investigación y Desarrollo en Salud Pública</h1>
+<p class="text-lg md:text-xl font-light text-blue-100 max-w-2xl mx-auto">
+El concurso FONIS 2026 tiene como objetivo fomentar la generación y difusión de evidencia y conocimiento científico tecnológico aplicado. Buscamos resolver los problemas sanitarios prioritarios de Chile con soluciones reales e impacto social.
+</p>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+<section id="kpis">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Parámetros Fundamentales</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Conoce las métricas centrales que rigen la postulación, plazos de ejecución y exigencias financieras del fondo para este año.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#0072ce] card-hover text-center">
+<div class="text-5xl mb-4">💰</div>
+<h3 class="text-gray-500 font-semibold text-sm uppercase tracking-wider mb-2">Subsidio Máximo</h3>
+<div class="text-4xl font-extrabold text-[#004b85] mb-2">$72M</div>
+<p class="text-xs text-gray-400">Pesos chilenos financiados por proyecto ANID.</p>
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#e3003b] card-hover text-center">
+<div class="text-5xl mb-4">⏱️</div>
+<h3 class="text-gray-500 font-semibold text-sm uppercase tracking-wider mb-2">Plazo de Ejecución</h3>
+<div class="text-4xl font-extrabold text-[#1f2937] mb-2">24 Meses</div>
+<p class="text-xs text-gray-400">Tiempo máximo para la investigación y desarrollo.</p>
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#00b2a9] card-hover text-center">
+<div class="text-5xl mb-4">🤝</div>
+<h3 class="text-gray-500 font-semibold text-sm uppercase tracking-wider mb-2">Cofinanciamiento Mínimo</h3>
+<div class="text-4xl font-extrabold text-[#00b2a9] mb-2">10%</div>
+<p class="text-xs text-gray-400">Aporte obligatorio de la institución beneficiaria.</p>
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#ffb81c] card-hover text-center">
+<div class="text-5xl mb-4">📍</div>
+<h3 class="text-gray-500 font-semibold text-sm uppercase tracking-wider mb-2">Bono Zona Extrema</h3>
+<div class="text-4xl font-extrabold text-[#d97706] mb-2">+5%</div>
+<p class="text-xs text-gray-400">Adicional sobre el subsidio solicitado.</p>
+</div>
+</div>
+</section>
+
+<section id="presupuesto" class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+<div class="mb-10">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Distribución y Exigencias Presupuestarias</h2>
+<p class="text-gray-600">El modelo de financiamiento de ANID requiere un compromiso activo de las instituciones participantes y asegura una distribución equitativa a lo largo del territorio nacional.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<h3 class="text-xl font-bold text-[#1f2937] mb-3 flex items-center"><span>⚖️</span> <span class="ml-2">Relación Subsidio vs. Aporte</span></h3>
+<p class="text-sm text-gray-600 mb-6">Por cada proyecto postulado por el máximo permitido de subsidio ($72.000.000), la Institución Beneficiaria debe comprometer de forma obligatoria un cofinanciamiento mínimo del 10% (equivalente a $7.200.000), elevando el costo total del proyecto.</p>
+<div class="chart-container">
+<canvas id="financeChart"></canvas>
+</div>
+</div>
+
+<div>
+<h3 class="text-xl font-bold text-[#1f2937] mb-3 flex items-center"><span>🗺️</span> <span class="ml-2">Descentralización Garantizada</span></h3>
+<p class="text-sm text-gray-600 mb-6">Para fomentar la investigación fuera de la Región Metropolitana, las bases establecen que al menos la mitad de los fondos de adjudicación estarán destinados exclusivamente a proyectos provenientes de otras regiones del país.</p>
+<div class="chart-container">
+<canvas id="regionalChart"></canvas>
+</div>
+</div>
+</div>
+</section>
+
+<section id="participantes">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Estructura del Proyecto y Participantes</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Requisitos críticos de admisibilidad administrativa: conformación institucional y el equipo humano mínimo requerido para postular.</p>
+</div>
+
+<div class="bg-[#004b85] text-white rounded-3xl p-8 shadow-2xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+<div class="bg-white/10 p-6 rounded-2xl border border-white/20">
+<h3 class="text-xl font-bold text-[#ffb81c] mb-6 border-b border-white/20 pb-2 flex items-center justify-between">
+<span>Estructura Institucional</span>
+<span class="text-2xl">🏢</span>
+</h3>
+
+<div class="space-y-4 relative">
+<div class="bg-white text-[#004b85] p-4 rounded-xl shadow-md border-l-8 border-[#0072ce]">
+<p class="font-bold text-lg">Beneficiaria Principal</p>
+<p class="text-xs mt-1">Lidera el proyecto. <strong class="text-[#e3003b] uppercase">Requisito Crítico:</strong> Debe declarar I+D en sus estatutos.</p>
+</div>
+<div class="flex flex-col items-center text-white/50">▼</div>
+<div class="bg-blue-900/50 p-4 rounded-xl border border-blue-400/30">
+<p class="font-bold text-blue-100">Otras Beneficiarias (Opcional, Máx 2)</p>
+<p class="text-xs text-blue-200 mt-1">Deben ejecutar mínimo el 20% del subsidio ANID.</p>
+</div>
+<div class="flex flex-col items-center text-white/50">▼</div>
+<div class="bg-[#e3003b]/20 p-4 rounded-xl border border-[#e3003b]/50">
+<p class="font-bold text-[#ffb81c]">Entidades Colaboradoras</p>
+<p class="text-xs mt-1"><strong class="text-white">Obligatorio:</strong> Entre 1 y 5 entidades. Aportan capacidades y conocimientos (ej. Hospitales, Municipios, ONGs).</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white/10 p-6 rounded-2xl border border-white/20 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold text-[#00b2a9] mb-4 border-b border-white/20 pb-2 flex items-center justify-between">
+<span>Equipo Mínimo de Trabajo</span>
+<span class="text-2xl">👥</span>
+</h3>
+
+<div class="grid grid-cols-1 gap-3 mb-4">
+<div class="flex items-center space-x-4 bg-white/5 p-3 rounded-lg">
+<div class="bg-[#00b2a9] text-white w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full text-lg font-bold shadow-lg">1</div>
+<div>
+<p class="font-bold text-md">Director(a)</p>
+<p class="text-xs text-gray-300">Líder del proyecto. Dedicación mínima exigida.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 bg-white/5 p-3 rounded-lg">
+<div class="bg-[#00b2a9] text-white w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full text-lg font-bold shadow-lg">2</div>
+<div>
+<p class="font-bold text-md">Director(a) Alterno(a)</p>
+<p class="text-xs text-gray-300">Reemplazo legal y técnico del titular.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 bg-white/5 p-3 rounded-lg">
+<div class="bg-white/20 text-white w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full text-lg font-bold">3</div>
+<div>
+<p class="font-bold text-md">Investigador(a)</p>
+<p class="text-xs text-gray-300">Parte esencial del núcleo ejecutor de I+D.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-[#e3003b]/20 border border-[#e3003b]/40 rounded-xl p-4 mt-2">
+<h4 class="text-[#ffb81c] font-bold text-sm mb-2 flex items-center"><span>⚠️</span> <span class="ml-2">Incompatibilidades</span></h4>
+<ul class="text-xs text-blue-100 space-y-2 leading-relaxed">
+<li>• <strong class="text-white">Parentesco:</strong> Dirección y Dir. Alterna no pueden tener parentesco (hasta 2° consanguinidad / 1° afinidad) con socios o administradores de las <span class="text-[#ffb81c] font-semibold">entidades colaboradoras</span>.</li>
+<li>• <strong class="text-white">Afiliación:</strong> Sin doble afiliación si hay múltiples beneficiarias (debe elegir una).</li>
+<li>• <strong class="text-white">Cargos:</strong> Excluidos funcionarios ANID, panelistas, Jefaturas MINSAL y SEREMIs.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="objetivos">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Estructura del Proyecto: Objetivos y Resultados</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">Todo proyecto FONIS debe apuntar a la resolución de problemas sanitarios reales y comprometer resultados tangibles y medibles bajo categorías específicas.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Columna Objetivos -->
+<div class="lg:col-span-5 space-y-6">
+<div class="bg-gradient-to-br from-[#004b85] to-[#0072ce] p-6 rounded-2xl shadow-lg text-white card-hover">
+<h3 class="text-xl font-bold mb-3 flex items-center"><span>🎯</span> <span class="ml-2">Objetivo General</span></h3>
+<p class="text-blue-100 text-sm leading-relaxed">Generar y difundir conocimiento a través de proyectos de investigación científica y tecnológica aplicada que contribuya a la resolución de los problemas prioritarios asociados a los objetivos sanitarios vigentes.</p>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 card-hover">
+<h3 class="text-lg font-bold text-[#1f2937] mb-4 flex items-center"><span>📌</span> <span class="ml-2">Objetivos Específicos</span></h3>
+<ul class="space-y-4 text-sm text-gray-600">
+<li class="flex items-start"><span class="text-[#00b2a9] font-bold mr-3">a)</span><span>Promover I+D aplicada en el área de la salud pública, psicosocial y clínica.</span></li>
+<li class="flex items-start"><span class="text-[#00b2a9] font-bold mr-3">b)</span><span>Incentivar el desarrollo de la capacidad científica y tecnológica nacional.</span></li>
+<li class="flex items-start"><span class="text-[#00b2a9] font-bold mr-3">c)</span><span>Generar evidencia para tomar decisiones en políticas de salud pública.</span></li>
+<li class="flex items-start"><span class="text-[#00b2a9] font-bold mr-3">d)</span><span>Difundir y visibilizar los resultados a instancias decisoras y académicas.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- Columna Resultados Esperados -->
+<div class="lg:col-span-7 bg-white p-8 rounded-3xl shadow-xl border-t-8 border-[#ffb81c]">
+<h3 class="text-2xl font-bold text-[#1f2937] mb-2 flex items-center"><span>📦</span> <span class="ml-2">Resultados Esperados</span></h3>
+<p class="text-sm text-gray-500 mb-6">Los proponentes deberán enmarcar sus entregables en las siguientes categorías:</p>
+
+<div class="space-y-4">
+<!-- Tecnológicos -->
+<div class="p-5 rounded-xl border border-[#e3003b]/30 bg-red-50 relative overflow-hidden card-hover">
+<div class="absolute top-0 right-0 bg-[#e3003b] text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider shadow-sm">Obligatorio</div>
+<h4 class="font-bold text-[#e3003b] mb-2 text-lg">A. Resultados Tecnológicos</h4>
+<p class="text-sm text-gray-700">Tecnologías en la forma de producto, proceso, servicio o sistema organizacional (nuevos o mejorados), que resuelvan o aporten al problema identificado.</p>
+<div class="mt-3 inline-block bg-white px-3 py-1.5 rounded-md border border-red-100 text-xs text-gray-600 font-medium">
+💡 <span class="italic">Ej: Guías clínicas, recomendaciones, nuevos tratamientos o técnicas diagnósticas.</span>
+</div>
+</div>
+
+<!-- Científica y Difusión -->
+<div class="p-5 rounded-xl border border-[#0072ce]/30 bg-blue-50 card-hover">
+<h4 class="font-bold text-[#0072ce] mb-3 text-lg">B. Producción Científica y Difusión</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-white p-3 rounded-lg border border-blue-100">
+<p class="text-xs font-bold text-gray-800 uppercase tracking-wide mb-1 text-[#004b85]">i. Prod. Científica</p>
+<p class="text-xs text-gray-600 leading-relaxed">Publicaciones científicas, seminarios, tesis y actividades de capacitación.</p>
+</div>
+<div class="bg-white p-3 rounded-lg border border-blue-100">
+<p class="text-xs font-bold text-gray-800 uppercase tracking-wide mb-1 text-[#004b85]">ii. Difusión</p>
+<p class="text-xs text-gray-600 leading-relaxed">Eventos de difusión de resultados y metodologías en ámbitos académicos, clínicos y de gestión.</p>
+</div>
+</div>
+</div>
+
+<!-- Capacidades -->
+<div class="p-5 rounded-xl border border-[#00b2a9]/30 bg-teal-50 card-hover">
+<h4 class="font-bold text-[#00b2a9] mb-3 text-lg">C. Formación de Capacidades</h4>
+<ul class="text-sm text-gray-700 space-y-2">
+<li class="flex items-start"><span class="text-[#00b2a9] mr-2">i.</span> <span>Nuevas habilidades para el equipo de trabajo y estudiantes (desarrollo de tesis).</span></li>
+<li class="flex items-start"><span class="text-[#00b2a9] mr-2">ii.</span> <span>Investigación en nivel primario y desarrollo de capacidades institucionales (nuevos grupos, fortalecimiento de redes y capacidades locales).</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="lineas">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Líneas de Investigación Admisibles</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">El concurso presenta dos líneas de enfoque. Cada propuesta será evaluada bajo la pertinencia estricta a uno o más de estos incisos y la existencia de un vacío de conocimiento real.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
+<div class="bg-[#0072ce] text-white p-6">
+<h3 class="text-2xl font-bold flex items-center"><span>🔬</span> <span class="ml-3">Línea FONIS General</span></h3>
+<p class="text-blue-100 mt-2 text-sm">Proyectos con potencial de convertirse en productos, procesos, o servicios con impacto social en la salud pública.</p>
+</div>
+<div class="p-6 flex-grow bg-gray-50">
+<ul class="space-y-4 text-sm text-gray-700">
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">a.</span> <span>Eficacia/eficiencia de intervenciones preventivas, diagnósticas o terapéuticas (énfasis Atención Primaria).</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">b.</span> <span>Diseño/implementación de políticas y programas de salud sociales.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">c.</span> <span>Impacto en salud de políticas públicas del Estado.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">d.</span> <span>Salud ambiental y ocupacional en el territorio.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">e.</span> <span>Identificación y medición de factores de riesgo poblacional.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">f.</span> <span>Enfoque de equidad para mejorar la respuesta del sistema de salud.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">g.</span> <span>Desempeño de sistemas, servicios y modelos de gestión clínica.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] font-bold mr-2">h.</span> <span>Enfoque de género en políticas de salud y patologías específicas de mujeres.</span></li>
+</ul>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
+<div class="bg-[#e3003b] text-white p-6">
+<h3 class="text-2xl font-bold flex items-center"><span>🏃</span> <span class="ml-3">Línea "Elige Vivir Sano"</span></h3>
+<p class="text-red-100 mt-2 text-sm">Disminución de factores de riesgo por sedentarismo y sobrepeso en poblaciones locales prioritarias.</p>
+</div>
+<div class="p-6 flex-grow bg-gray-50">
+<ul class="space-y-4 text-sm text-gray-700">
+<li class="flex items-start"><span class="text-[#e3003b] font-bold mr-2">a.</span> <span>Resultados e impacto de las iniciativas integrales de Elige Vivir Sano.</span></li>
+<li class="flex items-start"><span class="text-[#e3003b] font-bold mr-2">b.</span> <span>Eficacia, eficiencia o efectividad social de las intervenciones del programa.</span></li>
+<li class="flex items-start"><span class="text-[#e3003b] font-bold mr-2">c.</span> <span>Acceso y equidad en la generación de estilos de vida saludables (determinantes sociales).</span></li>
+<li class="flex items-start"><span class="text-[#e3003b] font-bold mr-2">d.</span> <span>Comportamientos en salud, hábitos alimentarios y actividad física según grupos sociales.</span></li>
+<li class="flex items-start"><span class="text-[#e3003b] font-bold mr-2">e.</span> <span>Implementación y sistematización de los 60 minutos de actividad física en entorno escolar (Ley 21.778).</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="evaluacion" class="bg-white rounded-3xl shadow-xl p-8 md:p-12 mb-12 border border-gray-200">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="order-2 lg:order-1">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Criterios de Evaluación en Detalle</h2>
+<p class="text-gray-600 mb-6 text-sm">El proceso exige excelencia científica, impacto sanitario y viabilidad. Las propuestas se evalúan con notas de 0 a 5. <strong class="text-[#e3003b]">Requisito de aprobación:</strong> Obtener una calificación mínima de 3.0 en cada capítulo y en el promedio general ponderado.</p>
+<div class="space-y-5">
+<!-- Componente Científico -->
+<div class="bg-gray-50 p-5 rounded-xl border-l-4 border-[#00b2a9] shadow-sm card-hover">
+<div class="flex justify-between items-center mb-3">
+<strong class="text-[#1f2937] text-lg block leading-tight">1. Componente Científico, Metodología y Ética</strong>
+<span class="bg-[#00b2a9] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm ml-2">45%</span>
+</div>
+<ul class="text-sm text-gray-600 space-y-2">
+<li class="flex items-start"><span class="text-[#00b2a9] mr-2">•</span> <span><strong class="text-gray-700">Diseño:</strong> Concordancia con hipótesis/objetivos, cálculo de tamaño muestral, selección de población y procedimientos.</span></li>
+<li class="flex items-start"><span class="text-[#00b2a9] mr-2">•</span> <span><strong class="text-gray-700">Ética:</strong> Análisis riguroso de implicancias éticas y acciones definidas para mitigarlas.</span></li>
+<li class="flex items-start"><span class="text-[#00b2a9] mr-2">•</span> <span><strong class="text-gray-700">Planificación:</strong> Factibilidad y coherencia del plan de trabajo en función de los plazos y recursos solicitados.</span></li>
+</ul>
+</div>
+
+<!-- Planteamiento y Solución -->
+<div class="bg-gray-50 p-5 rounded-xl border-l-4 border-[#0072ce] shadow-sm card-hover">
+<div class="flex justify-between items-center mb-3">
+<strong class="text-[#1f2937] text-lg block leading-tight">2. Planteamiento y Solución del Problema</strong>
+<span class="bg-[#0072ce] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm ml-2">40%</span>
+</div>
+<ul class="text-sm text-gray-600 space-y-2">
+<li class="flex items-start"><span class="text-[#0072ce] mr-2">•</span> <span><strong class="text-gray-700">Relevancia:</strong> Alineación prioritaria con los objetivos sanitarios, dimensionamiento del problema y estado del arte.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] mr-2">•</span> <span><strong class="text-gray-700">Solución Propuesta:</strong> Originalidad, potencial de desarrollo tecnológico (I+D) y aplicabilidad de la solución.</span></li>
+<li class="flex items-start"><span class="text-[#0072ce] mr-2">•</span> <span><strong class="text-gray-700">Impacto:</strong> Claridad en los resultados, destinatarios y estrategia de implementación y transferencia.</span></li>
+</ul>
+</div>
+
+<!-- Capacidades de Gestión -->
+<div class="bg-gray-50 p-5 rounded-xl border-l-4 border-[#ffb81c] shadow-sm card-hover">
+<div class="flex justify-between items-center mb-3">
+<strong class="text-[#1f2937] text-lg block leading-tight">3. Capacidades de Gestión</strong>
+<span class="bg-[#ffb81c] text-[#004b85] text-xs font-bold px-3 py-1 rounded-full shadow-sm ml-2">15%</span>
+</div>
+<ul class="text-sm text-gray-600 space-y-2">
+<li class="flex items-start"><span class="text-[#ffb81c] mr-2 text-lg leading-none">•</span> <span><strong class="text-gray-700">Equipo:</strong> Capacidad, trayectoria y disponibilidad real asignada por los investigadores y profesionales.</span></li>
+<li class="flex items-start"><span class="text-[#ffb81c] mr-2 text-lg leading-none">•</span> <span><strong class="text-gray-700">Formación y Presupuesto:</strong> Contribución a la formación de capital humano y pertinencia de los gastos solicitados.</span></li>
+<li class="flex items-start"><span class="text-[#ffb81c] mr-2 text-lg leading-none">•</span> <span><strong class="text-gray-700">Colaboradoras:</strong> Pertinencia de las entidades colaboradoras para facilitar la ejecución y adopción.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<div class="chart-container">
+<canvas id="evalChart"></canvas>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gastos">
+<div class="text-center mb-10">
+<h2 class="text-3xl font-bold text-[#004b85] mb-4">Estructura de Gastos Financiables</h2>
+<p class="text-gray-600 max-w-2xl mx-auto">De acuerdo al Punto 7 de las bases, los proyectos deben estructurar su presupuesto en las siguientes cinco categorías de egresos, respetando estrictamente sus normativas y topes máximos.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Personal -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border-t-8 border-[#00b2a9] card-hover relative">
+<div class="text-4xl mb-4">👥</div>
+<h3 class="text-lg font-bold text-[#1f2937] mb-3">1. Gastos en Personal</h3>
+<p class="text-sm text-gray-600 mb-4">Financiamiento para el equipo de trabajo directa y comprobadamente vinculado al proyecto (contratos y leyes sociales).</p>
+<ul class="text-xs text-gray-500 space-y-3">
+<li class="bg-gray-50 p-2 rounded">
+<strong class="text-gray-700 block mb-1">Personal Nuevo:</strong> Pago de servicios u honorarios contratados posterior al inicio.
+</li>
+<li class="bg-gray-50 p-2 rounded">
+<strong class="text-[#00b2a9] block mb-1">Personal Preexistente (Opción 1):</strong> Fracción o total de renta. Requiere sueldo bruto menor a $2.7M y dedicación de al menos 80 hrs/mes.
+</li>
+<li class="bg-gray-50 p-2 rounded">
+<strong class="text-[#00b2a9] block mb-1">Personal Preexistente (Opción 2):</strong> Pago adicional tope $600.000 bruto mensual con dedicación mínima de 36 hrs/mes.
+</li>
+</ul>
+</div>
+
+<!-- Equipamiento -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border-t-8 border-[#0072ce] card-hover relative">
+<div class="text-4xl mb-4">🔬</div>
+<h3 class="text-lg font-bold text-[#1f2937] mb-3">2. Equipamiento</h3>
+<p class="text-sm text-gray-600 mb-4">Adquisición de equipamiento menor, accesorios, internación, traslado y capacitaciones de uso.</p>
+<div class="bg-blue-50 border border-[#0072ce]/30 p-3 rounded-lg text-xs text-[#004b85] font-medium flex items-start">
+<span class="mr-2 mt-0.5">⚠️</span>
+<span><strong class="font-bold">Obligatorio:</strong> Todo equipo financiado por ANID debe mantenerse inventariado y <u>asegurado</u> contra robos, incendios y daños durante todo el proyecto.</span>
+</div>
+</div>
+
+<!-- Infraestructura -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border-t-8 border-[#ffb81c] card-hover relative">
+<div class="absolute top-0 right-4 bg-[#ffb81c] text-[#004b85] text-[10px] font-bold px-3 py-1.5 rounded-b-lg uppercase tracking-wider shadow-sm">Máximo 40%</div>
+<div class="text-4xl mb-4 mt-2">🏗️</div>
+<h3 class="text-lg font-bold text-[#1f2937] mb-3">3. Infraestructura y Mobiliario</h3>
+<p class="text-sm text-gray-600 leading-relaxed">Costos exclusivos para acondicionar la infraestructura comprometida, facilitar la instalación de nuevos equipos y otros propósitos físicos directos del proyecto.</p>
+</div>
+
+<!-- Operación -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border-t-8 border-[#e3003b] card-hover">
+<div class="text-4xl mb-4">⚙️</div>
+<h3 class="text-lg font-bold text-[#1f2937] mb-3">4. Gastos de Operación</h3>
+<p class="text-sm text-gray-600 mb-4">Bienes y servicios necesarios para el desarrollo experimental y la validación de tecnologías.</p>
+<div class="grid grid-cols-2 gap-2 text-xs text-gray-500">
+<div class="bg-gray-50 p-2 rounded">• Insumos y fungibles</div>
+<div class="bg-gray-50 p-2 rounded">• Compra de software</div>
+<div class="bg-gray-50 p-2 rounded">• Pasajes y viáticos</div>
+<div class="bg-gray-50 p-2 rounded">• Congresos y talleres</div>
+<div class="bg-gray-50 p-2 rounded">• Difusión de resultados</div>
+<div class="bg-gray-50 p-2 rounded">• Propiedad intelectual</div>
+<div class="bg-gray-50 p-2 rounded md:col-span-2">• Arriendos y servicios técnicos</div>
+<div class="bg-gray-50 p-2 rounded md:col-span-2">• Emisión de boletas/pólizas de garantías</div>
+</div>
+</div>
+
+<!-- Administración Indirectos -->
+<div class="bg-white rounded-2xl shadow-lg p-6 border-t-8 border-gray-800 card-hover md:col-span-2">
+<div class="absolute top-0 right-4 bg-gray-800 text-white text-[10px] font-bold px-3 py-1.5 rounded-b-lg uppercase tracking-wider shadow-sm">Máximo 15%</div>
+<div class="flex items-start">
+<div class="text-4xl mr-6 mt-2">🏢</div>
+<div>
+<h3 class="text-lg font-bold text-[#1f2937] mb-2 mt-2">5. Gastos de Administración (Indirectos)</h3>
+<p class="text-sm text-gray-600 mb-3">Gastos efectuados por las entidades beneficiarias destinados a fortalecer las capacidades institucionales necesarias para asegurar el desarrollo y ejecución del proyecto.</p>
+<p class="text-xs text-gray-500 bg-gray-100 p-2 rounded border border-gray-200">Debe rendirse de manera documentada y detallada respecto de su tipología, alcance y relación con el proyecto según el instructivo vigente.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="bg-[#1f2937] text-gray-400 py-8 text-center text-sm">
+<div class="max-w-7xl mx-auto px-4">
+<p class="mb-2">Infografía basada en las Bases del Concurso de Investigación y Desarrollo en Salud FONIS 2026 - ANID.</p>
+<p>Documento referencial diseñado para difusión estratégica institucional.</p>
+</div>
+</footer>
+
+<script>
+const wrapLabel = (label) => {
+if (label.length <= 16) return label;
+const words = label.split(' ');
+const lines = [];
+let currentLine = '';
+words.forEach(word => {
+if ((currentLine + word).length > 16) {
+if (currentLine) lines.push(currentLine.trim());
+currentLine = word + ' ';
+} else {
+currentLine += word + ' ';
+}
+});
+if (currentLine) lines.push(currentLine.trim());
+return lines;
+};
+
+const commonTooltipConfig = {
+plugins: {
+tooltip: {
+callbacks: {
+title: function(tooltipItems) {
+const item = tooltipItems[0];
+let label = item.chart.data.labels[item.dataIndex];
+if (Array.isArray(label)) {
+return label.join(' ');
+} else {
+return label;
+}
+}
+}
+}
+}
+};
+
+const labelsFinanceRaw = ['Subsidio Máximo ANID', 'Aporte Institucional Mínimo'];
+const labelsFinance = labelsFinanceRaw.map(wrapLabel);
+
+const ctxFinance = document.getElementById('financeChart').getContext('2d');
+new Chart(ctxFinance, {
+type: 'bar',
+data: {
+labels: labelsFinance,
+datasets: [{
+label: 'Presupuesto Proyecto Base (CLP)',
+data: [72000000, 7200000],
+backgroundColor: ['#0072ce', '#00b2a9'],
+borderRadius: 8,
+borderWidth: 0
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+...commonTooltipConfig,
+scales: {
+y: {
+beginAtZero: true,
+ticks: {
+callback: function(value) {
+return '$' + value / 1000000 + 'M';
+}
+},
+grid: { color: '#e5e7eb' }
+},
+x: {
+grid: { display: false }
+}
+},
+plugins: {
+legend: { display: false },
+...commonTooltipConfig.plugins
+}
+}
+});
+
+const labelsRegionalRaw = ['Fondo Exclusivo Zonas Regionales', 'Fondo Competencia General Nacional'];
+const labelsRegional = labelsRegionalRaw.map(wrapLabel);
+
+const ctxRegional = document.getElementById('regionalChart').getContext('2d');
+new Chart(ctxRegional, {
+type: 'doughnut',
+data: {
+labels: labelsRegional,
+datasets: [{
+data: [50, 50],
+backgroundColor: ['#e3003b', '#e5e7eb'],
+hoverOffset: 4,
+borderWidth: 2,
+borderColor: '#ffffff'
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+cutout: '65%',
+...commonTooltipConfig,
+plugins: {
+legend: { position: 'bottom' },
+...commonTooltipConfig.plugins
+}
+}
+});
+
+const labelsEvalRaw = ['Metodología y Científico', 'Problema y Solución', 'Gestión y Capacidades'];
+const labelsEval = labelsEvalRaw.map(wrapLabel);
+
+const ctxEval = document.getElementById('evalChart').getContext('2d');
+new Chart(ctxEval, {
+type: 'pie',
+data: {
+labels: labelsEval,
+datasets: [{
+data: [45, 40, 15],
+backgroundColor: ['#00b2a9', '#0072ce', '#ffb81c'],
+borderWidth: 2,
+borderColor: '#ffffff',
+hoverOffset: 8
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+...commonTooltipConfig,
+plugins: {
+legend: { position: 'right' },
+...commonTooltipConfig.plugins
+}
+}
+});
+</script>
+</body>
+</html>
